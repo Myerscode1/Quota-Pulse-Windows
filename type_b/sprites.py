@@ -721,7 +721,7 @@ class Painter:
                         delta = (anchor[0]-origin[0],anchor[1]-origin[1]) if origin else None
                         event = "%s -> %s" % (previous[0].action if previous else "start", pose.action)
                         message = f"{event} frame={pose.frame+1} mix={pose.mix}/8 sleep_scale={sleep_scale} rect={rect} anchor={anchor} delta={delta}"
-                        c.windll.kernel32.OutputDebugStringW("Quota Pulse: "+message)
+                        c.windll.kernel32.OutputDebugStringW("StellaQuota: "+message)
                         import sys
                         if sys.stderr:
                             print(message, file=sys.stderr)

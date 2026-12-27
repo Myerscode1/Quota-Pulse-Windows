@@ -45,11 +45,11 @@ $python = Join-Path $pythonFolder 'pythonw.exe'
 $pythonConsole = Join-Path $pythonFolder 'python.exe'
 $script = Join-Path $folder 'CodexMeter.pyw'
 $icon = New-Object System.Windows.Forms.NotifyIcon
-$icon.Text = 'Quota Pulse'
+$icon.Text = 'StellaQuota'
 $menu = New-Object System.Windows.Forms.ContextMenuStrip
 $show = $menu.Items.Add('显示额度')
 $refresh = $menu.Items.Add('刷新托盘额度')
-$quit = $menu.Items.Add('退出 Quota Pulse')
+$quit = $menu.Items.Add('退出 StellaQuota')
 $icon.ContextMenuStrip = $menu
 $script:windowProcess = $null
 $script:drawnIcon = $null
@@ -75,7 +75,7 @@ $menu.add_Opening({
     $english = Test-English
     $show.Text = if ($english) { 'Open panel (single click)' } else { '打开面板（单击托盘图标）' }
     $refresh.Text = if ($english) { 'Refresh tray quota' } else { '刷新托盘额度' }
-    $quit.Text = if ($english) { 'Quit Quota Pulse' } else { '退出 Quota Pulse' }
+    $quit.Text = if ($english) { 'Quit StellaQuota' } else { '退出 StellaQuota' }
     $modeMenu.Text = if ($english) { 'Tray display' } else { '托盘显示模式' }
     foreach ($choice in $modeMenu.DropDownItems) {
         $choice.Text = if ($english) { $englishModeLabels[$choice.Tag] } else { $modeLabels[$choice.Tag] }
@@ -97,7 +97,7 @@ foreach ($mode in $modeLabels.Keys) {
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($modePath)) | Out-Null
             [IO.File]::WriteAllText($modePath, $script:displayMode)
         } catch {
-            Show-PulseNotice 'Quota Pulse' '无法保存托盘显示模式'
+            Show-PulseNotice 'StellaQuota' '无法保存托盘显示模式'
         }
         Update-MeterIcon
     })
@@ -174,7 +174,7 @@ function Show-PulseNotice($heading, $body, $metric='', $usage='', $estimate='', 
             return
         } catch { Write-Verbose 'Using native notification fallback' }
     }
-    $icon.ShowBalloonTip(5000, 'Quota Pulse', ("$body $metric" + [Environment]::NewLine + "$usage $estimate").Trim(),
+    $icon.ShowBalloonTip(5000, 'StellaQuota', ("$body $metric" + [Environment]::NewLine + "$usage $estimate").Trim(),
                          [System.Windows.Forms.ToolTipIcon]::Info)
 }
 
@@ -315,7 +315,7 @@ function Update-MeterIcon {
         }
         if ($Probe) { Write-Output "Read error: $($_.Exception.Message)" }
         $script:quotaStatus = $null
-        $script:nativeText = if (Test-English) { 'Quota Pulse | Waiting for quota data' } else { 'Quota Pulse | 等待本地额度记录' }
+        $script:nativeText = if (Test-English) { 'StellaQuota | Waiting for quota data' } else { 'StellaQuota | 等待本地额度记录' }
     }
     Update-TooltipText
     if ($TypeB -and $script:preview -and $script:preview.Visible) { Show-Preview }

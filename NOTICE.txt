@@ -1,4 +1,4 @@
-Quota Pulse for Windows
+StellaQuota for Windows (formerly Quota Pulse)
 Created, designed and developed by Myerscode1
 https://github.com/Myerscode1
 
@@ -10,13 +10,13 @@ to the extent permitted by law. See PRIVACY.md for data and removal details.
 Original GPT dragon character design: ZipZipPipe
 https://space.bilibili.com/4168597
 https://www.bilibili.com/video/BV1bARXBYEZz/
-Adaptation and animation implementation: Quota Pulse, with AI assistance.
+Adaptation and animation implementation: StellaQuota, with AI assistance.
 Artwork, animation images, branding and marks are outside the code license.
 Personal, noncommercial sharing of the unchanged official release is free
 within the rights held by Myerscode1. See ARTWORK.md for conditions and
 third-party rights. No separate license for extracted artwork is granted.
 
-Quota Pulse is an independent desktop utility. OpenAI and GitHub do not
+StellaQuota is an independent desktop utility. OpenAI and GitHub do not
 sponsor or endorse this application. The program uses the signed-in user's
 local Codex client and activity records. Settings and quota history are kept
 in the current Windows user's profile. No developer account is supplied.

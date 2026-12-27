@@ -183,7 +183,7 @@ def caption(panel):
     bar.pack(side="top", fill="x")
     brand = identity_mark(bar, panel)
     brand.pack(side="left", padx=(panel.s(14),panel.s(5)))
-    title = tk.Label(bar, text="Quota Pulse", anchor="w",
+    title = tk.Label(bar, text="StellaQuota", anchor="w",
                      bg=panel.surface, fg=panel.text, font=("Segoe UI", 10, "bold"))
     title.pack(side="left", fill="both", expand=True)
 

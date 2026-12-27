@@ -1,4 +1,4 @@
-# Quota Pulse · Windows 界面
+# StellaQuota · Windows 界面
 
 以下截图由 Windows 版界面使用模拟数据离线渲染。账号、任务、读数和日期仅供演示。桌宠图为悬停设计对照。角色原设计为 [ZipZipPipe](https://space.bilibili.com/4168597)，产品设计与开发为 [Myerscode1](https://github.com/Myerscode1)。截图用于介绍软件，不另行授予角色或品牌的使用权。
 

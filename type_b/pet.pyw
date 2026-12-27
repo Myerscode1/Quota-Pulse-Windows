@@ -367,7 +367,7 @@ class Dragon(base.DesktopPet):
         try:
             prefs.save(pet_visible=visible)
         except OSError:
-            messagebox.showerror("Quota Pulse", "Unable to save settings" if self.options["language"] == "en"
+            messagebox.showerror("StellaQuota", "Unable to save settings" if self.options["language"] == "en"
                                  else "设置保存失败")
         self.read_at = 0
 
@@ -395,7 +395,7 @@ class Dragon(base.DesktopPet):
         try:
             prefs.save(focus=not prefs.read()["focus"])
         except OSError:
-            messagebox.showerror("Quota Pulse", "Unable to save settings" if self.options["language"] == "en"
+            messagebox.showerror("StellaQuota", "Unable to save settings" if self.options["language"] == "en"
                                  else "设置保存失败")
         self.read_at = 0
 
@@ -450,7 +450,7 @@ class Dragon(base.DesktopPet):
                                  state="normal" if len(monitors.screens()) > 1 else "disabled")
         self.reminder_commands(language)
         self.menu.entryconfigure(2, label="Hide companion" if language=="en" else "隐藏桌宠")
-        self.menu.entryconfigure("end", label="Exit Quota Pulse" if language == "en" else "退出 Quota Pulse")
+        self.menu.entryconfigure("end", label="Exit StellaQuota" if language == "en" else "退出 StellaQuota")
         if self.shortcuts is not None and self.shortcuts.winfo_exists():
             self.shortcuts.dismiss()
         self.hide_quota()

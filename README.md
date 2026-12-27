@@ -1,12 +1,16 @@
-# Quota Pulse
+# StellaQuota
 
-**Designed and developed by [Myerscode1](https://github.com/Myerscode1)** · Windows x64 · v1.0.2-r5
+**Designed and developed by [Myerscode1](https://github.com/Myerscode1)** · Windows x64 · v1.0.3
 
 ![白龙娘与额度悬浮窗](docs/windows-ui/companion.png)
 
-让白龙在桌面上陪你工作。悬停即可看剩余额度和重置时间，打开托盘能看详细用量。任务需要你回答时，白龙会抬头看向星轨问号。
+**StellaQuota 是一款带白龙桌宠的 AI 用量助手，原名 Quota Pulse。** 目前支持 Windows 上的 Codex。
 
-[**下载 Windows x64 安装包**](https://github.com/Myerscode1/Quota-Pulse-Windows/releases/download/v1.0.2-r5/Quota-Pulse-1.0.2-r5-Windows-x64-Setup.exe) · [SHA-256](https://github.com/Myerscode1/Quota-Pulse-Windows/releases/download/v1.0.2-r5/Quota-Pulse-1.0.2-r5-Windows-x64-Setup.exe.sha256) · [版本记录](https://github.com/Myerscode1/Quota-Pulse-Windows/releases)
+悬停即可看剩余额度和重置时间，打开托盘能看详细用量。任务需要你回答时，白龙会抬头看向星轨问号。
+
+[**下载 Windows x64 安装包**](https://github.com/Myerscode1/StellaQuota/releases/download/v1.0.3/StellaQuota-1.0.3-Windows-x64-Setup.exe) · [SHA-256](https://github.com/Myerscode1/StellaQuota/releases/download/v1.0.3/StellaQuota-1.0.3-Windows-x64-Setup.exe.sha256) · [版本记录](https://github.com/Myerscode1/StellaQuota/releases)
+
+目前只读取 Codex 返回的账号额度与本机活动。Claude、Gemini 和 DeepSeek 是后续考虑接入的服务，本版暂不支持。
 
 ## 使用与分享
 
@@ -18,9 +22,11 @@
 
 ## 安装与使用
 
+从 Quota Pulse 升级时，先退出旧版，再用原安装目录覆盖安装即可。已有设置、额度记录和桌宠位置会保留。
+
 1. 安装并登录自己的 Codex 桌面客户端，确保本机可用 `codex.exe`。需要 Windows 10/11 x64、Windows PowerShell、.NET Framework 和 Microsoft Edge WebView2 Runtime。
 2. 请从本仓库下载并核对 SHA-256。安装包未做 Windows 数字签名，系统可能提示未知发布者。升级前请先退出旧版。软件安装到当前用户目录，自带 Python。
-3. 从开始菜单打开 Quota Pulse。单击托盘图标打开快捷面板，选择「详细分析」查看用量。设置页末尾显示作者及版本。
+3. 从开始菜单打开 StellaQuota。单击托盘图标打开快捷面板，选择「详细分析」查看用量。设置页末尾显示作者及版本。
 
 账号额度和 Token 来自 Codex 返回的当前账号统计。任务、消息、插件调用和热力图只覆盖本机记录，可用时长由本机额度历史估算。任务监控暂停时，账号额度仍可单独刷新。点击快捷面板的任务状态进入任务中心，可查看原因并重新检测。面板也会每 4 秒自动检测一次。
 
@@ -41,7 +47,7 @@
 
 ## 数据与退出
 
-程序使用当前账号的 Codex 客户端、任务状态和本地活动记录。设置、临时读数和额度历史保存在当前用户的 `%LOCALAPPDATA%\CodexMeter`。右键白龙或托盘即可退出。卸载前先退出程序。在 Windows 已安装的应用中选择 Quota Pulse 卸载。卸载保留用户数据。
+程序使用当前账号的 Codex 客户端、任务状态和本地活动记录。设置、临时读数和额度历史保存在当前用户的 `%LOCALAPPDATA%\CodexMeter`。右键白龙或托盘即可退出。卸载前先退出程序。在 Windows 已安装的应用中选择 StellaQuota 卸载。卸载保留用户数据。
 
 ## 开发与验证
 

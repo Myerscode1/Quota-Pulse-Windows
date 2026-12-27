@@ -284,7 +284,7 @@ function Settings({s}){
  {toggle('focus',t('专注模式 · 隐藏状态胶囊','Focus · Hide status'))}
  {toggle('reduced',t('减少动效','Reduce motion'))}
  <button className="link" onClick={()=>send('companion')}>{t('动作预览与行为设置','Motion & behavior')} <Icon name="arrow"/></button>
- <footer className="credits"><span>Quota Pulse v1.0.2-r5</span><span>{t('角色原设计','Character design')} · ZipZipPipe</span><span>{t('设计与开发','Designed & developed by')} · <b>Myerscode1</b></span></footer>
+ <footer className="credits"><span>StellaQuota v1.0.3</span><span>{t('角色原设计','Character design')} · ZipZipPipe</span><span>{t('设计与开发','Designed & developed by')} · <b>Myerscode1</b></span></footer>
  </main>
 }
 function NativeSlot({s}){
@@ -371,7 +371,7 @@ function Quick({s}){
   {s.expanded&&!stacked&&<div className="quickPlots"><Drawer s={s}/></div>}
   <aside className="quickPane">
    <header className="quickHead" onPointerDown={drag('start')} onPointerMove={drag('move')} onLostPointerCapture={drag('end')}>
-    <b><Logo state={s.logo}/>Quota Pulse</b>
+    <b><Logo state={s.logo}/>StellaQuota</b>
     <button className="monitorBadge" style={{color:status}} onClick={()=>send('tasks')} title={s.monitorText||t('查看本机任务','View local tasks')}>{state}</button>
     <Refresh busy={s.busy} failed={s.error||s.source!=='live'} en={en} reduced={s.reduced} refresh={()=>send('refresh')}/>
     <button className="gear" aria-label={t('设置','Settings')} title={t('设置','Settings')} onClick={()=>send('settings')}>

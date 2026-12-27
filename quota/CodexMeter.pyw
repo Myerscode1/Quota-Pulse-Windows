@@ -276,7 +276,7 @@ class QuotaCard:
             self.english = False
         self.tray_mode = "--native-tray" in sys.argv
         self.root = tk.Tk()
-        self.root.title("Quota Pulse")
+        self.root.title("StellaQuota")
         self.root.withdraw()
         self.root.resizable(False, False)
         self.root.overrideredirect(True)
@@ -364,7 +364,7 @@ class QuotaCard:
         self.menu.add_command(label="显示额度", command=self.show)
         self.menu.add_command(label="刷新", command=self.refresh)
         self.menu.add_separator()
-        self.menu.add_command(label="退出 Quota Pulse", command=self.quit)
+        self.menu.add_command(label="退出 StellaQuota", command=self.quit)
         self.tray = NotifyIconData()
         self.tray.cbSize = ctypes.sizeof(NotifyIconData)
         self.tray.hWnd = user32.GetAncestor(self.root.winfo_id(), 2)
@@ -373,7 +373,7 @@ class QuotaCard:
         self.tray.uCallbackMessage = WM_APP + 1
         icon_id = ctypes.cast(ctypes.c_void_p(32516), wintypes.LPCWSTR)
         self.tray.hIcon = user32.LoadIconW(None, icon_id)
-        self.tray.szTip = "Quota Pulse · 点击查看额度"
+        self.tray.szTip = "StellaQuota · 点击查看额度"
 
         def window_proc(hwnd, message, wparam, lparam):
             if message == WM_APP + 1:
@@ -395,7 +395,7 @@ class QuotaCard:
             raise RuntimeError(f"无法连接窗口消息，Windows 错误 {error}")
         if not shell32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(self.tray)):
             error = ctypes.windll.kernel32.GetLastError()
-            raise RuntimeError(f"无法创建 Quota Pulse 托盘图标，Windows 错误 {error}")
+            raise RuntimeError(f"无法创建 StellaQuota 托盘图标，Windows 错误 {error}")
 
     def show(self):
         self.ignore_blur_until = time.monotonic() + 0.5
@@ -441,7 +441,7 @@ class QuotaCard:
         self.header = tk.Frame(self.root, bg=BACKGROUND, padx=10, pady=10)
         self.header.grid(row=0, column=0, sticky="ew")
         self.header.columnconfigure(0, weight=1)
-        title = self.panel_label(self.header, "Quota Pulse", 13, WHITE, bold=True)
+        title = self.panel_label(self.header, "StellaQuota", 13, WHITE, bold=True)
         title.grid(row=0, column=0, sticky="w", padx=(4, 0))
         for widget in (self.header, title):
             widget.bind("<ButtonPress-1>", self.press)
@@ -634,14 +634,14 @@ class QuotaCard:
             self.history_window.lift()
             return
         window = self.history_window = tk.Toplevel(self.root)
-        window.title("Quota Pulse")
+        window.title("StellaQuota")
         window.configure(bg=BACKGROUND)
         window.resizable(False, False)
         window.overrideredirect(True)
         window.bind("<Escape>", lambda _event: window.destroy())
         titlebar = tk.Frame(window, bg=PANEL)
         titlebar.pack(fill="x")
-        title = tk.Label(titlebar, text="Quota Pulse", bg=PANEL, fg=WHITE,
+        title = tk.Label(titlebar, text="StellaQuota", bg=PANEL, fg=WHITE,
                          font=("Microsoft YaHei UI", 11, "bold"))
         title.pack(side="left", padx=16, pady=9)
         tk.Button(titlebar, text="×", command=window.destroy, bg=PANEL,

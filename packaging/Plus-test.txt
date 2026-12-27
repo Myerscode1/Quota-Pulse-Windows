@@ -1,4 +1,4 @@
-Quota Pulse  ·  Windows x64  ·  Myerscode1
+StellaQuota  ·  Windows x64  ·  Myerscode1
 
 请用自己的电脑和 Plus 账号试用。请核对安装包版本与校验值，勿使用旧版安装程序。
 首次安装默认创建桌面快捷方式。不需要时，可在安装向导中取消勾选。
@@ -17,4 +17,4 @@ Quota Pulse  ·  Windows x64  ·  Myerscode1
 反馈时告诉我 Windows 版本、显示缩放、哪一步出现问题和大致时间即可。截图请遮住账号、项目名与聊天内容。不要发密码、令牌、账号文件或日志。
 
 退出与卸载
-  右键白龙，退出 Quota Pulse。在 Windows 设置的已安装应用中选择 Quota Pulse 卸载。卸载会保留个人设置及本机历史。
+  右键白龙，退出 StellaQuota。在 Windows 设置的已安装应用中选择 StellaQuota 卸载。卸载会保留个人设置及本机历史。

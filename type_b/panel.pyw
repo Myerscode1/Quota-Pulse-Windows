@@ -1,4 +1,4 @@
-"""Quota Pulse · Type B, launched on demand by the Windows tray."""
+"""StellaQuota · Type B, launched on demand by the Windows tray."""
 import ctypes
 from ctypes import wintypes
 import mmap
@@ -53,7 +53,7 @@ class Panel:
     def __init__(self, root):
         self.root = root
         root.withdraw()
-        root.title("Quota Pulse")
+        root.title("StellaQuota")
         self.screen = monitors.at(*root.winfo_pointerxy())
         # Tk's millimetre conversion may report 143.8 for a 144 DPI display.
         self.scale = round(root.winfo_fpixels("1i")) / 96
@@ -113,7 +113,7 @@ class Panel:
         try:
             self.prefs = prefs.save(**changes)
         except OSError:
-            messagebox.showerror("Quota Pulse", self.tr("设置保存失败", "Unable to save settings"))
+            messagebox.showerror("StellaQuota", self.tr("设置保存失败", "Unable to save settings"))
         self.root.after_idle(self.redraw)
 
     def launch(self, kind, fn):
@@ -612,7 +612,7 @@ class Panel:
         try:
             os.startfile(thread_url(ident))
         except (ValueError,OSError):
-            messagebox.showwarning("Quota Pulse",self.tr("暂时无法打开此对话","Unable to open this chat"))
+            messagebox.showwarning("StellaQuota",self.tr("暂时无法打开此对话","Unable to open this chat"))
 
     def settings(self, parent):
         tr,s = self.tr,self.s
@@ -648,7 +648,7 @@ class Panel:
         choice("reduced",("减少动效","Reduce motion"),[(False,"关闭","Off"),(True,"开启","On")])
         self.button(parent,tr("动作预览与行为设置  →","Motion & behavior  →"),
                     lambda:self.go("companion"),anchor="w",pady=s(10))
-        self.label(parent, "Quota Pulse v1.0.2-r5   ·   Myerscode1\n"
+        self.label(parent, "StellaQuota v1.0.3   ·   Myerscode1\n"
                    + tr("角色原设计","Character design") + " · ZipZipPipe",
                    9, self.muted, anchor="w", pady=s(12))
 

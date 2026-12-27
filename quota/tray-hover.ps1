@@ -44,7 +44,7 @@ public sealed class QuotaPreview : Form {
     [DllImport("shcore.dll")] static extern int GetDpiForMonitor(IntPtr m,int kind,out uint x,out uint y);
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr FindWindow(string cls,string name);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
-    public static bool PanelVisible() { return IsWindowVisible(FindWindow("TkTopLevel","Quota Pulse")); }
+    public static bool PanelVisible() { return IsWindowVisible(FindWindow("TkTopLevel","StellaQuota")); }
     public static void EnableDpi() {
         try { SetThreadDpiAwarenessContext(new IntPtr(-4)); } catch(EntryPointNotFoundException) {}
     }
@@ -125,7 +125,7 @@ public sealed class QuotaPreview : Form {
     }
 }
 
-// Quota Pulse owns this short-lived card. Never activate it or interrupt typing.
+// StellaQuota owns this short-lived card. Never activate it or interrupt typing.
 public sealed class PulseNotice : Form {
     [DllImport("shell32.dll")] static extern int SHQueryUserNotificationState(out int state);
     public string Heading, Body, Metric, Usage, Estimate, ActionLabel;
@@ -197,7 +197,7 @@ public sealed class PulseNotice : Form {
             g.DrawPath(pen,path); g.DrawLine(pen,17,H-44,W-17,H-44);
         }
         if(Mark!=null)g.DrawImage(Mark,new Rectangle(16,11,25,25),0,0,64,64,GraphicsUnit.Pixel);
-        Line(g,"Quota Pulse",fg,13,46,10,104,true,false);
+        Line(g,"StellaQuota",fg,13,46,10,104,true,false);
         Line(g,Heading,lav,12,151,10,165,false,true);
         Line(g,"×",dim,17,320,9,23,false,true);
         bool detailed=!String.IsNullOrEmpty(Metric);
@@ -291,7 +291,7 @@ $tipChoice.add_Click({
         Update-TooltipText
     } catch {
         $msg = if (Test-English) { 'Unable to save tooltip preference' } else { '无法保存托盘提示设置' }
-        $icon.ShowBalloonTip(3000,'Quota Pulse',$msg,[Windows.Forms.ToolTipIcon]::Warning)
+        $icon.ShowBalloonTip(3000,'StellaQuota',$msg,[Windows.Forms.ToolTipIcon]::Warning)
     }
 })
 $script:nextPrefRead = [DateTime]::UtcNow

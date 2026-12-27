@@ -90,7 +90,7 @@ class Shortcuts(tk.Toplevel):
         heading.pack(fill="x",padx=s(9),pady=(s(5),s(8)))
         self.brand = identity_mark(heading, SimpleNamespace(s=s,prefs=options,logo_state=logo))
         self.brand.pack(side="left")
-        tk.Label(heading,text="Quota Pulse",font=("Segoe UI",10,"bold"),bg=bg,
+        tk.Label(heading,text="StellaQuota",font=("Segoe UI",10,"bold"),bg=bg,
                  fg=c["text-primary"]).pack(side="left",padx=s(6))
         tk.Label(heading,text="ESC",font=("Consolas",8),bg=bg,
                  fg=c["text-muted"]).pack(side="right")

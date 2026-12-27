@@ -9,4 +9,6 @@
 3. 运行 `ISCC.exe packaging\QuotaPulse.iss`。在 `dist` 中生成当前用户安装包。使用 `Get-FileHash -Algorithm SHA256` 计算校验值。
 4. 在无旧实例的测试环境安装。按 [Plus 测试清单](Plus-test.txt) 复核，并从 Windows 设置卸载。
 
-默认安装路径为 `%LOCALAPPDATA%\Programs\Quota Pulse`。运行库与本机 Python 环境隔离。工具链、个人配置和历史审片包仅保存在开发机。
+默认安装路径为 `%LOCALAPPDATA%\Programs\StellaQuota`。运行库与本机 Python 环境隔离。工具链、个人配置和历史审片包仅保存在开发机。
+
+升级时沿用 Quota Pulse 的安装 ID、已有安装目录和任务栏标识。安装包沿用原图标文件名。为保留用户数据，缓存键及 CodexMeter 目录保持不变。

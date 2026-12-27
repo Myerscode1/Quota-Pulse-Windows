@@ -28,7 +28,7 @@ export function Sidebar({logo,pages,page,navigate,en,count,compact}){
  }
  return <div ref={root} className={'ux u417'+(rail?' is-rail':'')}>
  <aside className="u417-sb" id={uid} aria-label={en?'Workspace':'工作区'}>
-     <div className="u417-hd"><span className="u417-mk" aria-hidden="true"><Logo state={logo}/></span><b className="u417-lb">Quota Pulse</b></div>
+     <div className="u417-hd"><span className="u417-mk" aria-hidden="true"><Logo state={logo}/></span><b className="u417-lb">StellaQuota</b></div>
  <ul className="u417-nav"><li className="u417-pl" aria-hidden="true"/>
  {Object.entries(pages).map(([id,name],i)=><li key={id}>
  <a className="u417-it" href="#" title={name} aria-current={page===id?'page':undefined} onKeyDown={e=>keys(e,i)}

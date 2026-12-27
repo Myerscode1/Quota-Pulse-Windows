@@ -15,7 +15,7 @@ def main():
     z = args.zoom
     ctypes.windll.user32.SetProcessDPIAware()
     root = tk.Tk()
-    root.title(f"Quota Pulse Art Review - {args.theme} {z*100}%")
+    root.title(f"StellaQuota Art Review - {args.theme} {z*100}%")
     bg, fg = ("#171b25","#f3f0ea") if args.theme=="dark" else ("#faf9ff","#252338")
     cfg = art.read()
     painter = sprites.Painter(False)

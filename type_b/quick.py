@@ -407,7 +407,7 @@ def render(outer,app):
     header = tk.Frame(parent,bg=app.surface)
     header.pack(fill="x",pady=(s(2),s(12)))
     identity_mark(header,app).pack(side="left",padx=(0,s(5)))
-    _label(header,app,"Quota Pulse",11,bold=True,numeric=True).pack(side="left")
+    _label(header,app,"StellaQuota",11,bold=True,numeric=True).pack(side="left")
     status,color,waiting = _status(app)
     badge = status_badge(header,app,status,color)
     badge.pack(side="left",padx=s(3))

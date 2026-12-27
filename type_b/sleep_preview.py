@@ -15,7 +15,7 @@ def main():
         os.environ["QUOTA_PULSE_SLEEP_TRACE"] = "1"
     painter = sprites.Painter(False, legacy_scale=args.scale)
     root = tk.Tk()
-    root.title("Quota Pulse · 白龙睡眠" if args.scale is None else f"Quota Pulse · 旧版睡眠打样 ×{args.scale:g}")
+    root.title("StellaQuota · 白龙睡眠" if args.scale is None else f"StellaQuota · 旧版睡眠打样 ×{args.scale:g}")
     reference = motion.Pose("idle")
     poses = [reference] + [motion.Pose("sleep", i) for i in range(4)]
     photos = [tk.PhotoImage(data=sprites.preview_png(painter.frame(p))) for p in poses]

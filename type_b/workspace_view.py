@@ -31,7 +31,7 @@ def document():
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
             'style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:">'
-            '<title>Quota Pulse</title><style>'+css+'</style></head><body><div id="root"></div>'
+            '<title>StellaQuota</title><style>'+css+'</style></head><body><div id="root"></div>'
             '<script>'+code+'</script></body></html>')
 
 

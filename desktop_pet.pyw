@@ -1,4 +1,4 @@
-"""Windows preview for the bundled Quota Pulse tray and local activity pet."""
+"""Windows preview for the bundled StellaQuota tray and local activity pet."""
 import ctypes
 from ctypes import wintypes
 import json
@@ -78,10 +78,10 @@ class PreviewInstance:
 
     def start_tray(self):
         if self.tray_running():
-            raise OSError("已有 Quota Pulse 托盘正在运行，请先退出后再启动。")
+            raise OSError("已有 StellaQuota 托盘正在运行，请先退出后再启动。")
         tray = QUOTA_DIR / "tray.ps1"
         if not tray.is_file():
-            raise FileNotFoundError(f"缺少随附的 Quota Pulse 文件：{tray}")
+            raise FileNotFoundError(f"缺少随附的 StellaQuota 文件：{tray}")
         powershell = Path(os.environ["SystemRoot"]) / "System32" / "WindowsPowerShell/v1.0/powershell.exe"
         self.tray_process = subprocess.Popen(
             [str(powershell), "-Sta", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
@@ -203,7 +203,7 @@ class DesktopPet:
         self.tray_ready = False
         self.tray_deadline = time.monotonic() + 10
 
-        root.title("Quota Pulse 宠物预览")
+        root.title("StellaQuota 宠物预览")
         root.overrideredirect(True)
         root.attributes("-topmost", True)
         if not self.per_pixel:
@@ -232,7 +232,7 @@ class DesktopPet:
             draw_question(self.alert_canvas)
             self.hit_targets += (self.alert_canvas,)
         self.menu = tk.Menu(root, tearoff=False)
-        self.menu.add_command(label="退出 Quota Pulse", command=self.close)
+        self.menu.add_command(label="退出 StellaQuota", command=self.close)
         for widget in (self.canvas, self.caption):
             widget.bind("<Enter>", self.hover_enter)
             widget.bind("<Leave>", self.hover_leave)
@@ -404,13 +404,13 @@ class DesktopPet:
         code = self.instance.tray_process.poll()
         if code is not None:
             if code != 0 or not self.tray_ready or self.instance.tray_running():
-                self.error = f"Quota Pulse 托盘未能正常启动或已异常退出（退出码 {code}）。"
+                self.error = f"StellaQuota 托盘未能正常启动或已异常退出（退出码 {code}）。"
             self.close()
             return
         if not self.tray_ready:
             self.tray_ready = self.instance.tray_running()
             if not self.tray_ready and time.monotonic() >= self.tray_deadline:
-                self.error = "未检测到本次 Quota Pulse 托盘启动。"
+                self.error = "未检测到本次 StellaQuota 托盘启动。"
                 self.close()
                 return
         if self.instance.show_requested() and not getattr(self, "hidden", False):
@@ -601,7 +601,7 @@ def main(pet_class=DesktopPet):
             pet.interaction_thread.join(timeout=1)
             pet.quota_thread.join(timeout=1)
     if error:
-        ctypes.windll.user32.MessageBoxW(None, error, "Quota Pulse", 0x10)
+        ctypes.windll.user32.MessageBoxW(None, error, "StellaQuota", 0x10)
 
 
 if __name__ == "__main__":
