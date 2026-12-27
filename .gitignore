@@ -1,0 +1,17 @@
+/.build/
+/dist/
+node_modules/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+*.jsonl
+.env*
+auth.json
+*.pem
+*.pfx
+*.key
+*.tmp
+*.bak
+.codex*

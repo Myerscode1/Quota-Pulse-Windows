@@ -1,0 +1,20 @@
+{
+  "sleep_scale": 1.15,
+  "sleep_base": 201,
+  "sleep_desaturate": 0.21,
+  "sleep_purple_trim": 0.09,
+  "flight_base": 197,
+  "flight_offset": 2.0,
+  "flight_amplitude": 1.5,
+  "right_ink_lift": 0.24,
+  "turn_ms": 400,
+  "landing_ms": 800,
+  "wake_ms": 2000,
+  "work_ms": 160,
+  "cooldown_ms": 100,
+  "badge_dx": 57,
+  "badge_gap": 8,
+  "badge_entry_ms": 150,
+  "badge_breath_s": 5.5,
+  "thumbnail_size": 70
+}

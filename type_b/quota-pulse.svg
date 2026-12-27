@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 212" width="32" height="32" fill="none" role="img" aria-label="Quota Pulse" class="qp-orbit">
+  <style>
+    .qp-orbit{--qp-core:#f6f6ff;--qp-tail:#37bdb8}
+    [data-theme="light"] .qp-orbit{--qp-core:#191b30;--qp-tail:#36b9b2}
+    .qp-orbit .qp-core{fill:var(--qp-core)}
+    .qp-orbit .qp-teal{fill:var(--qp-tail)}
+    .qp-orbit .qp-low,.qp-orbit .qp-active{display:none}
+    [data-logo="active"] .qp-orbit .qp-active,[data-logo="low"] .qp-orbit .qp-low{display:inline}
+    [data-logo="active"] .qp-orbit .qp-spark{fill:var(--qp-tail);transform:translate(147px,69px) scale(1.21)}
+    [data-logo="low"] .qp-orbit .qp-full{display:none}
+    [data-logo="low"] .qp-orbit .qp-body{transform:translate(106px,109px) scale(.78) translate(-106px,-106px)}
+    [data-logo="low"] .qp-orbit .qp-spark{opacity:.5;transform:translate(151px,72px) scale(.85)}
+    .qp-orbit path{stroke:none!important}
+  </style>
+  <defs>
+    <linearGradient id="qp-violet" x1="0" y1="1" x2=".85" y2="0">
+      <stop stop-color="#997bea"/><stop offset="1" stop-color="#b3a1fa"/>
+    </linearGradient>
+    <linearGradient id="qp-fade" x1=".12" y1=".85" x2=".95" y2=".1">
+      <stop stop-color="#36b9b2"/><stop offset="1" stop-color="#36b9b2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="qp-lift" x1="0" y1="1" x2="1" y2=".2">
+      <stop stop-color="#997bea" stop-opacity="0"/><stop offset="1" stop-color="#a58bf2"/>
+    </linearGradient>
+  </defs>
+  <g class="qp-body">
+    <path fill="url(#qp-violet)" d="M184 51C133 2 25 49 10 118C2 151 14 174 40 184L47 161C21 155 20 129 32 104C56 54 132 16 184 51Z"/>
+    <circle cx="46" cy="173" r="14" fill="#9d80ee"/>
+    <g class="qp-full qp-teal">
+      <path d="M90 178C133 165 174 132 183 93L202 99C190 144 138 173 90 178Z"/>
+      <circle cx="194" cy="95" r="11.5"/>
+    </g>
+    <path class="qp-low" fill="url(#qp-fade)" d="M83 178C134 161 177 123 184 89L211 96C200 138 147 171 83 178Z"/>
+    <path class="qp-core" fill-rule="evenodd" d="M106 56Q116 95 155 106Q116 117 106 156Q96 117 57 106Q96 95 106 56ZM101 80Q95 98 78 106Q95 114 101 132L98 106ZM111 80Q117 98 134 106Q117 114 111 132L114 106ZM106 87L102 106L106 125L110 106Z"/>
+    <path class="qp-core qp-spark" transform="translate(147 69)" d="M0-15Q3-3 14 0Q3 3 0 15Q-3 3-14 0Q-3-3 0-15Z"/>
+  </g>
+  <g class="qp-active">
+    <path fill="url(#qp-lift)" d="M15 72Q32 42 58 30C64 27 68 34 62 37Q38 49 15 72Z"/>
+    <path fill="url(#qp-lift)" d="M75 22L84 20L86 26L77 29Q70 30 75 22Z"/>
+    <path fill="url(#qp-fade)" d="M139 175Q178 156 197 126Q186 159 143 181C138 184 134 178 139 175Z"/>
+    <path fill="url(#qp-fade)" d="M118 184L130 181Q135 184 131 188L119 191Z"/>
+  </g>
+</svg>
